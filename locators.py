@@ -4,30 +4,30 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-# Start browser
+# Starting browser
 driver = webdriver.Chrome()
 
 try:
-    # Open demo login page
+    # Opening demo login page
     driver.get("https://the-internet.herokuapp.com/login")
 
-    wait = WebDriverWait(driver, 10)
+    wait = WebDriverWait(driver, 15)
 
-    # Enter username
+    # Entering username
     username_input = wait.until(
         EC.visibility_of_element_located((By.ID, "username"))
     )
     username_input.send_keys("tomsmith")
 
-    # Enter password
+    # Entering password
     password_input = driver.find_element(By.ID, "password")
     password_input.send_keys("SuperSecretPassword!")
 
-    # Click login button
+    # Clicking login button
     login_button = driver.find_element(By.XPATH, "//button[@type='submit']")
     login_button.click()
 
-    # Verify successful login
+    # Verifying successful login
     success_message = wait.until(
         EC.visibility_of_element_located((By.ID, "flash"))
     )
@@ -40,5 +40,5 @@ except Exception as e:
     print("Error occurred:", e)
 
 finally:
-    # Close browser
+    # Closing browser
     driver.quit()
